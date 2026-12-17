@@ -11,7 +11,7 @@ const TEXTO: Record<Suceso, string> = {
   pendiente: 'pendiente, nadie la lee',
 };
 /** Por debajo de este ancho, el grafo va de arriba abajo. */
-const ANCHO_HORIZONTAL = 680;
+const ANCHO_HORIZONTAL = 740;
 
 @Component({
   selector: 'gs-vista-grafo',

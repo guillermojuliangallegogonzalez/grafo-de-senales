@@ -17,7 +17,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 li {
   position: absolute;
   translate: -50% -50%;
-  width: clamp(128px, 17cqw, 190px);
+  width: clamp(138px, 17cqw, 190px);
   padding: 12px 14px 11px;
   display: grid;
   border-radius: 18px;
@@ -37,9 +37,23 @@ li {
 [data-suceso='librada'] { background: var(--librada); }
 [data-suceso='pendiente'] { background: var(--noche); outline: 2px dashed var(--linea); outline-offset: -2px; }
 
-:host(.vertical) li { width: min(170px, calc(var(--hueco) * 100% - 8px)); padding: 9px 11px; }
+:host(.vertical) li { width: min(170px, calc(var(--hueco) * 100% - 8px)); padding: 9px 10px; }
 :host(.vertical) .valor { font-size: 1.1rem; }
 :host(.vertical) .estado, :host(.vertical) .nombre { font-size: 13px; }
+
+/* Con fichas estrechas, el contador no debe pisar los nombres largos */
+@container (max-width: 920px) {
+  li { padding-inline: 10px; }
+  .fuente { padding-inline: 18px; }
+  .nombre { font-size: 13px; }
+  .veces { right: 6px; min-width: 22px; padding: 0 6px; }
+}
+@container (max-width: 350px) {
+  li { grid-template-columns: minmax(0, 1fr); }
+  :host(.vertical) .fuente { padding-inline: 10px 4px; border-radius: 22px; }
+  :host(.vertical) .nombre { padding-right: 0; font-size: 12px; }
+  .veces { top: -12px; right: -5px; background: var(--noche); color: var(--tinta); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .viaje { animation: none; stroke-dashoffset: 0; }
