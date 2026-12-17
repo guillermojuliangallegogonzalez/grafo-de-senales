@@ -1,0 +1,25 @@
+@import '@fontsource-variable/host-grotesk';
+
+:root {
+  color-scheme: dark;
+  --noche: #0a0d14;
+  --tablero: #121722;
+  --ficha: #222a3a;
+  --librada: #2d3850;
+  --linea: #47536d;
+  --tinta: #f1ece4;
+  --tenue: #abb2c1;
+  --cambia: #ff9a6b;
+  --igual: #8fc8e8;
+  --lado: clamp(18px, 4vw, 60px);
+  --codigo: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--noche); -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.55 'Host Grotesk Variable', system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+h1, h2 { font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--cambia); outline-offset: 3px; border-radius: 10px; }

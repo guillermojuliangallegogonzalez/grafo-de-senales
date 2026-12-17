@@ -1,0 +1,73 @@
+<header>
+  <a class="marca" href="https://www.guillermogallego.dev">Guillermo Gallego</a>
+  <a href="https://github.com/guillermojuliangallegogonzalez/grafo-de-senales">Código en GitHub</a>
+</header>
+
+<main>
+  <div class="entrada">
+    <h1>Qué se recalcula cuando cambias una señal</h1>
+    <p>Este grafo no es una animación preparada: lee por dentro las señales de Angular de esta misma página mientras las usas.</p>
+  </div>
+
+  <section class="mesa" aria-label="Grafo de señales">
+    <div class="pestanas" role="group" aria-label="Escenarios">
+      @for (e of escenarios; track e.id; let i = $index) {
+        <button type="button" [attr.aria-pressed]="i === elegido()" (click)="elegir(i)">{{ e.titulo }}</button>
+      }
+    </div>
+
+    <div class="tablero">
+      <p class="resumen" role="status">{{ resumen() }}</p>
+      @if (grafo(); as g) {
+        <gs-vista-grafo [grafo]="g" [paso]="paso()" />
+      }
+    </div>
+
+    <div class="mandos">
+      @for (control of escenario().controles; track control.nombre) {
+        <div class="mando" role="group" [attr.aria-label]="control.etiqueta">
+          <span class="etiqueta">{{ control.etiqueta }}</span>
+          @switch (control.tipo) {
+            @case ('cantidad') {
+              <span class="cantidad">
+                <button type="button" aria-label="Menos" [disabled]="control.senal() <= control.minimo" (click)="cantidad(control, -1)">−</button>
+                <output>{{ control.senal() }}{{ control.unidad ? ' ' + control.unidad : '' }}</output>
+                <button type="button" aria-label="Más" [disabled]="control.senal() >= control.maximo" (click)="cantidad(control, 1)">+</button>
+              </span>
+            }
+            @case ('interruptor') {
+              <button type="button" role="switch" class="interruptor" [attr.aria-label]="control.etiqueta" [attr.aria-checked]="control.senal()" (click)="tocar(control.nombre, alternar(control))"></button>
+            }
+            @case ('opciones') {
+              <span class="opciones">
+                @for (opcion of control.opciones; track opcion) {
+                  <button type="button" [attr.aria-pressed]="opcion === control.senal()" (click)="tocar(control.nombre, poner(control, opcion))">{{ opcion }}</button>
+                }
+              </span>
+            }
+          }
+        </div>
+      }
+      <p class="resultado"><span>En pantalla</span>{{ escenario().resultado() }}</p>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div>
+      <h2>{{ escenario().titulo }}</h2>
+      <p>{{ escenario().idea }}</p>
+      <p>{{ escenario().prueba }}</p>
+    </div>
+    <pre tabindex="0" role="region" aria-label="Código de este escenario"><code>{{ escenario().codigo }}</code></pre>
+  </section>
+
+  <section class="prosa">
+    <h2>Cómo mira sin tocar</h2>
+    <p>Leer una señal calculada la obliga a calcularse, así que un inspector que las leyera estropearía lo que quiere enseñar. Este consulta el nodo interno que Angular guarda en cada señal: su versión, sus dependencias y si está al día. Para contar cálculos, envuelve la función de ese nodo.</p>
+    <p>La foto se hace justo después de pintar la página, porque es la plantilla quien lee las señales y pone todo en marcha.</p>
+    <h2>Hasta dónde llega</h2>
+    <p>Esos nodos internos no forman parte de la API estable de Angular y pueden cambiar entre versiones. Es una herramienta para entender, no para producción. Tampoco dibuja los efectos ni las señales que no se le pasan por su nombre.</p>
+  </section>
+</main>
+
+<footer><p>Hecho por <a href="https://www.guillermogallego.dev">Guillermo Gallego</a>, desarrollador full stack en Málaga.</p></footer>

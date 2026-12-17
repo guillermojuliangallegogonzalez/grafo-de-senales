@@ -1,0 +1,20 @@
+<svg aria-hidden="true">
+  @for (arista of aristas(); track arista.id) {
+    <path [attr.d]="arista.trazo" [class.pendiente]="arista.pendiente" />
+  }
+  @for (viaje of viajes(); track viaje.id) {
+    <path class="viaje" pathLength="1" [attr.d]="viaje.trazo" [style.--nivel]="viaje.nivel" [style.--largo]="viaje.largo" />
+  }
+</svg>
+<ul>
+  @for (nodo of nodos(); track nodo.id) {
+    <li [attr.data-suceso]="nodo.suceso" [class.fuente]="nodo.clase === 'señal'" [style.left.px]="nodo.x" [style.top.px]="nodo.y" [style.--nivel]="nodo.nivel" [style.--hueco]="nodo.hueco">
+      <span class="nombre">{{ nodo.id }}</span>
+      <span class="valor" [title]="nodo.texto">{{ nodo.texto }}</span>
+      <span class="estado">{{ nodo.estado }}</span>
+      @if (nodo.clase === 'calculada') {
+        <span class="veces" [attr.aria-label]="nodo.calculos + (nodo.calculos === 1 ? ' cálculo' : ' cálculos')">{{ nodo.calculos }}</span>
+      }
+    </li>
+  }
+</ul>
